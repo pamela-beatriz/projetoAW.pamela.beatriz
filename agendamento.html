@@ -1,287 +1,150 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Agendamento | PB Beauty</title>
-
-    <link rel="stylesheet" href="css/style.css">
-    <script src="js/script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PB Beaty — Agendamento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
-    <header class="cabecalho">
-        <div class="container header-conteudo">
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <a href="index.html" class="logo">PB <span>BEATY</span></a>
+      <button type="button" id="btn-menu" class="btn-menu" aria-label="Abrir menu">☰</button>
+      <nav id="menu" class="menu">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="servicos.html">Serviços</a></li>
+          <li><a href="profissionais.html">Profissionais</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="agendamento.html" aria-current="page">Agendamento</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-            <a href="index.html" class="logo">
-                PB <span>BEAUTY</span>
-            </a>
+  <main class="container">
+    <div class="navegacao-interna">
+      <a href="index.html">← Voltar para o Início</a>
+      <span>/</span>
+      <span>Agendamento</span>
+    </div>
 
-            <button class="menu-mobile" id="menu-mobile"
-                aria-label="Abrir menu" aria-expanded="false">
-                ☰
-            </button>
+    <section class="secao">
+      <div class="secao-titulo">
+        <span class="tag-maiuscula">Reserve seu momento</span>
+        <h1>Agende seu <em>horário</em></h1>
+      </div>
 
-            <nav class="navegacao">
-                <a href="index.html">Início</a>
-                <a href="servicos.html">Serviços</a>
-                <a href="profissionais.html">Profissionais</a>
-                <a href="sobre.html">Sobre</a>
-                <a href="agendamento.html" aria-current="page">Agendamento</a>
-            </nav>
+      <form id="form-agendamento" action="#" method="post" novalidate>
+        <fieldset>
+          <legend>Dados Pessoais</legend>
 
-        </div>
-    </header>
+          <div class="grupo-campo">
+            <label for="nome">Nome completo *</label>
+            <input type="text" id="nome" name="nome" placeholder="Ex.: Ana Paula Silva" minlength="3" required>
+            <span id="erro-nome" class="texto-erro"></span>
+          </div>
 
-    <main>
+          <div class="grupo-campo">
+            <label for="email">E-mail *</label>
+            <input type="email" id="email" name="email" placeholder="ana@exemplo.com" required>
+            <span id="erro-email" class="texto-erro"></span>
+          </div>
 
-        <section class="pagina-titulo">
-            <div class="container">
+          <div class="grupo-campo">
+            <label for="telefone">Telefone / WhatsApp *</label>
+            <input type="tel" id="telefone" name="telefone" placeholder="(84) 99999-9999" pattern="\([0-9]{2}\) [0-9]{4,5}-[0-9]{4}" required>
+          </div>
 
-                <span class="subtitulo">RESERVE SEU MOMENTO</span>
+          <div class="grupo-campo">
+            <label for="senha">Crie uma senha de acesso *</label>
+            <input type="password" id="senha" name="senha" placeholder="Mínimo 6 caracteres" minlength="6" required>
+            <span id="erro-senha" class="texto-erro"></span>
+          </div>
 
-                <h1>Vamos <span>agendar?</span></h1>
+          <div class="grupo-campo">
+            <label for="confirma-senha">Confirme sua senha *</label>
+            <input type="password" id="confirma-senha" name="confirma-senha" placeholder="Repita a senha" minlength="6" required>
+            <span id="erro-confirma" class="texto-erro"></span>
+          </div>
+        </fieldset>
 
-                <p>
-                    Preencha seus dados e escolha o serviço.
-                    Será um prazer receber você no PB Beauty.
-                </p>
+        <fieldset>
+          <legend>Escolha seu Cuidado</legend>
 
+          <div class="grupo-campo">
+            <label for="servico">Serviço desejado *</label>
+            <select id="servico" name="servico" required>
+              <option value="">Selecione uma opção...</option>
+              <option value="manicure">Manicure & Pedicure (R$ 85)</option>
+              <option value="maquiagem">Maquiagem (R$ 180)</option>
+              <option value="cabelo">Cabelo (R$ 120)</option>
+              <option value="sobrancelha">Design de Sobrancelha (R$ 65)</option>
+            </select>
+            <span id="erro-servico" class="texto-erro"></span>
+          </div>
+
+          <div class="grupo-campo">
+            <span class="titulo-grupo">Turno preferencial *</span>
+            <div class="opcoes-radio">
+              <label for="turno-manha"><input type="radio" id="turno-manha" name="turno" value="manha" required> Manhã</label>
+              <label for="turno-tarde"><input type="radio" id="turno-tarde" name="turno" value="tarde"> Tarde</label>
             </div>
-        </section>
+          </div>
 
-        <section class="secao-agendamento">
-            <div class="container agendamento-grid">
+          <div class="grupo-campo">
+            <label for="obs">Observações (opcional)</label>
+            <textarea id="obs" name="obs" rows="3" maxlength="250" placeholder="Ex.: Preferência de especialista ou alergia a produtos"></textarea>
+          </div>
+        </fieldset>
 
-                <div class="informacoes-agendamento">
-
-                    <span class="subtitulo">SEU MOMENTO DE CUIDADO</span>
-
-                    <h2>Um momento especial começa com um agendamento.</h2>
-
-                    <p>
-                        Escolha o serviço desejado, informe seus dados
-                        e indique o melhor dia para você.
-                    </p>
-
-                    <div class="informacao">
-                        <span>01</span>
-                        <div>
-                            <h3>Escolha seu serviço</h3>
-                            <p>Selecione o cuidado que deseja realizar.</p>
-                        </div>
-                    </div>
-
-                    <div class="informacao">
-                        <span>02</span>
-                        <div>
-                            <h3>Informe seus dados</h3>
-                            <p>Preencha o formulário com atenção.</p>
-                        </div>
-                    </div>
-
-                    <div class="informacao">
-                        <span>03</span>
-                        <div>
-                            <h3>Aguarde a confirmação</h3>
-                            <p>Entraremos em contato para confirmar o horário.</p>
-                        </div>
-                    </div>
-
-                </div>
-
-                <div class="formulario-container">
-
-                    <h2>Solicite seu horário</h2>
-
-                    <p class="texto-formulario">
-                        Preencha todos os campos obrigatórios.
-                    </p>
-
-                    <form id="form-agendamento" action="#" method="post">
-
-                        <fieldset>
-                            <legend>Seus dados</legend>
-
-                            <div class="campo">
-                                <label for="nome">Nome completo</label>
-                                <input
-                                    type="text"
-                                    id="nome"
-                                    name="nome"
-                                    placeholder="Digite seu nome"
-                                    minlength="3"
-                                    maxlength="80"
-                                    required
-                                >
-                                <small class="erro" id="erro-nome"></small>
-                            </div>
-
-                            <div class="campo">
-                                <label for="email">E-mail</label>
-                                <input
-                                    type="email"
-                                    id="email"
-                                    name="email"
-                                    placeholder="exemplo@email.com"
-                                    required
-                                >
-                                <small class="erro" id="erro-email"></small>
-                            </div>
-
-                            <div class="campo">
-                                <label for="telefone">Telefone</label>
-                                <input
-                                    type="tel"
-                                    id="telefone"
-                                    name="telefone"
-                                    placeholder="(00) 00000-0000"
-                                    minlength="10"
-                                    maxlength="15"
-                                    required
-                                >
-                                <small class="erro" id="erro-telefone"></small>
-                            </div>
-                        </fieldset>
-
-                        <fieldset>
-                            <legend>Detalhes do agendamento</legend>
-
-                            <div class="campo">
-                                <label for="servico">Serviço desejado</label>
-                                <select id="servico" name="servico" required>
-                                    <option value="">Selecione um serviço</option>
-                                    <option value="Manicure e Pedicure">Manicure e Pedicure</option>
-                                    <option value="Maquiagem">Maquiagem</option>
-                                    <option value="Cabelo">Cabelo</option>
-                                    <option value="Design de Sobrancelhas">Design de Sobrancelhas</option>
-                                </select>
-                                <small class="erro" id="erro-servico"></small>
-                            </div>
-
-                            <div class="campo">
-                                <label for="profissional">Profissional</label>
-                                <select id="profissional" name="profissional" required>
-                                    <option value="">Selecione uma profissional</option>
-                                    <option value="Ana Martins">Ana Martins</option>
-                                    <option value="Mariana Costa">Mariana Costa</option>
-                                    <option value="Beatriz Lima">Beatriz Lima</option>
-                                    <option value="Qualquer profissional">Qualquer profissional</option>
-                                </select>
-                            </div>
-
-                            <div class="campos-duplos">
-
-                                <div class="campo">
-                                    <label for="data">Data desejada</label>
-                                    <input
-                                        type="date"
-                                        id="data"
-                                        name="data"
-                                        required
-                                    >
-                                </div>
-
-                                <div class="campo">
-                                    <label for="horario">Horário</label>
-                                    <select id="horario" name="horario" required>
-                                        <option value="">Escolha</option>
-                                        <option value="09:00">09:00</option>
-                                        <option value="10:00">10:00</option>
-                                        <option value="11:00">11:00</option>
-                                        <option value="13:00">13:00</option>
-                                        <option value="14:00">14:00</option>
-                                        <option value="15:00">15:00</option>
-                                        <option value="16:00">16:00</option>
-                                    </select>
-                                </div>
-
-                            </div>
-
-                            <div class="campo">
-                                <label for="observacoes">Observações (opcional)</label>
-                                <textarea
-                                    id="observacoes"
-                                    name="observacoes"
-                                    rows="4"
-                                    placeholder="Conte se existe algum detalhe importante..."
-                                    maxlength="300"
-                                ></textarea>
-                            </div>
-
-                        </fieldset>
-
-                        <div class="campo checkbox-campo">
-                            <input
-                                type="checkbox"
-                                id="autorizacao"
-                                name="autorizacao"
-                                required
-                            >
-
-                            <label for="autorizacao">
-                                Confirmo que os dados informados estão corretos.
-                            </label>
-                        </div>
-
-                        <div class="botoes-formulario">
-                            <button type="submit" class="botao">
-                                Solicitar agendamento
-                            </button>
-
-                            <button type="reset" class="botao-limpar">
-                                Limpar formulário
-                            </button>
-                        </div>
-
-                        <p id="mensagem-sucesso" class="mensagem-sucesso"
-                            role="status" aria-live="polite"></p>
-
-                    </form>
-
-                </div>
-
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="rodape">
-        <div class="container rodape-conteudo">
-
-            <div>
-                <a href="index.html" class="logo logo-rodape">
-                    PB <span>BEAUTY</span>
-                </a>
-
-                <p>Seu espaço de beleza, cuidado e reconexão.</p>
-                <p>Feito por mulheres, para você.</p>
-            </div>
-
-            <div>
-                <h3>NAVEGUE</h3>
-                <a href="index.html">Início</a>
-                <a href="servicos.html">Serviços</a>
-                <a href="profissionais.html">Profissionais</a>
-                <a href="sobre.html">Sobre</a>
-                <a href="agendamento.html">Agendamento</a>
-            </div>
-
-            <div>
-                <h3>FALE COM A GENTE</h3>
-                <p>Rua das Flores, 245 · Centro</p>
-                <p>oi@pbbeauty.com.br</p>
-            </div>
-
+        <div class="botoes-form">
+          <button type="submit" class="btn btn-primario">Confirmar agendamento</button>
+          <button type="reset" id="btn-limpar" class="btn btn-secundario">Limpar campos</button>
         </div>
 
-        <p class="copyright">
-            © 2026 PB Beauty. Todos os direitos reservados.
-        </p>
-    </footer>
+        <div id="aviso-sucesso" class="msg-sucesso" hidden>
+          Agendamento confirmado com sucesso! Enviamos os detalhes para o seu e-mail.
+        </div>
+      </form>
 
+      <div class="acoes-rodape-secao">
+        <a href="servicos.html" class="btn btn-secundario">Consultar valores dos serviços</a>
+        <a href="index.html" class="btn btn-secundario">Voltar ao Início</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-grid">
+      <div>
+        <h2>PB Beaty</h2>
+        <p>Seu espaço de beleza, cuidado e reconexão. Feito por mulheres, para você.</p>
+      </div>
+      <div>
+        <h3>Navegue</h3>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="servicos.html">Serviços</a></li>
+          <li><a href="profissionais.html">Profissionais</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="agendamento.html">Agendamento</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Fale com a gente</h3>
+        <p>Rua das Flores, 245 Centro</p>
+        <p>gi@pbbeaty.com.br</p>
+        <p><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram PB Beaty</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
 </body>
 </html>

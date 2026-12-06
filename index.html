@@ -1,220 +1,126 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>PB Beauty | Beauty Studio</title>
-
-    <link rel="stylesheet" href="css/style.css">
-    <script src="js/script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PB Beaty — Início</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
-    <header class="cabecalho">
-        <div class="container header-conteudo">
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <a href="index.html" class="logo">PB <span>BEATY</span></a>
+      <button type="button" id="btn-menu" class="btn-menu" aria-label="Abrir menu">☰</button>
+      <nav id="menu" class="menu">
+        <ul>
+          <li><a href="index.html" aria-current="page">Início</a></li>
+          <li><a href="servicos.html">Serviços</a></li>
+          <li><a href="profissionais.html">Profissionais</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="agendamento.html">Agendamento</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-            <a href="index.html" class="logo">
-                PB <span>BEAUTY</span>
-            </a>
-
-            <button class="menu-mobile" id="menu-mobile"
-                aria-label="Abrir menu" aria-expanded="false">
-                ☰
-            </button>
-
-            <nav class="navegacao">
-                <a href="index.html" aria-current="page">Início</a>
-                <a href="servicos.html">Serviços</a>
-                <a href="profissionais.html">Profissionais</a>
-                <a href="sobre.html">Sobre</a>
-                <a href="agendamento.html">Agendamento</a>
-            </nav>
-
-        </div>
-    </header>
-
-    <main>
-
-        <!-- APRESENTAÇÃO -->
-
-        <section class="hero">
-            <div class="container">
-
-                <span class="subtitulo">
-                    SEU MOMENTO. SUA BELEZA.
-                </span>
-
-                <h1>
-                    Beleza que <span>combina</span> com você.
-                </h1>
-
-                <p class="hero-descricao">
-                    Encontre os melhores cuidados em um só lugar.
-                    Escolha seu serviço, sua especialista e viva
-                    uma experiência feita para você.
-                </p>
-
-                <a href="servicos.html" class="link-servicos">
-                    Conheça nossos serviços →
-                </a>
-
-                <div class="clientes">
-                    <div class="iniciais">
-                        <span>PB</span>
-                        <span>MC</span>
-                        <span>BL</span>
-                    </div>
-
-                    <div>
-                        <strong>★★★★★</strong>
-                        <p>Beleza e cuidado em cada atendimento</p>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- IMAGEM PRINCIPAL -->
-
-        <section class="imagem-destaque">
-            <img
-                src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1400&q=85"
-                alt="Mulher com maquiagem delicada"
-            >
-
-            <div class="proximo-horario">
-                <span>SEU PRÓXIMO MOMENTO</span>
-                <h2>Começa aqui.</h2>
-            </div>
-        </section>
-
-        <!-- SERVIÇOS -->
-
-        <section class="secao-servicos">
-            <div class="container">
-
-                <span class="subtitulo">NOSSOS CUIDADOS</span>
-
-                <h2>Tudo para realçar o que já é seu.</h2>
-
-                <a href="servicos.html" class="link-servicos">
-                    Ver todos os serviços →
-                </a>
-
-                <div class="lista-servicos">
-
-                    <article class="servico">
-                        <span class="numero">01</span>
-                        <div class="icone">✧</div>
-                        <h3>Manicure & Pedicure</h3>
-                        <p>1h 20min · A partir de R$ 85</p>
-                    </article>
-
-                    <article class="servico">
-                        <span class="numero">02</span>
-                        <div class="icone">✧</div>
-                        <h3>Maquiagem</h3>
-                        <p>1h 30min · A partir de R$ 180</p>
-                    </article>
-
-                    <article class="servico">
-                        <span class="numero">03</span>
-                        <div class="icone">✧</div>
-                        <h3>Cabelo</h3>
-                        <p>A partir de 1h · A partir de R$ 120</p>
-                    </article>
-
-                    <article class="servico">
-                        <span class="numero">04</span>
-                        <div class="icone">✧</div>
-                        <h3>Design de Sobrancelha</h3>
-                        <p>45min · A partir de R$ 65</p>
-                    </article>
-
-                </div>
-
-            </div>
-        </section>
-
-        <!-- COMO FUNCIONA -->
-
-        <section class="como-funciona">
-            <div class="container">
-
-                <span class="subtitulo">COMO FUNCIONA</span>
-
-                <h2>
-                    Seu tempo é precioso.
-                    <span>Agendar é simples.</span>
-                </h2>
-
-                <div class="passos">
-
-                    <article>
-                        <span>01</span>
-                        <h3>Escolha</h3>
-                        <p>Selecione seu cuidado preferido.</p>
-                    </article>
-
-                    <article>
-                        <span>02</span>
-                        <h3>Agende</h3>
-                        <p>Defina o melhor dia e horário.</p>
-                    </article>
-
-                    <article>
-                        <span>03</span>
-                        <h3>Aproveite</h3>
-                        <p>Chegue e deixe o resto com a gente.</p>
-                    </article>
-
-                </div>
-
-                <a href="agendamento.html" class="botao">
-                    Agendar meu horário
-                </a>
-
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="rodape">
-        <div class="container rodape-conteudo">
-
-            <div>
-                <a href="index.html" class="logo logo-rodape">
-                    PB <span>BEAUTY</span>
-                </a>
-
-                <p>Seu espaço de beleza, cuidado e reconexão.</p>
-                <p>Feito por mulheres, para você.</p>
-            </div>
-
-            <div>
-                <h3>NAVEGUE</h3>
-                <a href="index.html">Início</a>
-                <a href="servicos.html">Serviços</a>
-                <a href="profissionais.html">Profissionais</a>
-                <a href="sobre.html">Sobre</a>
-                <a href="agendamento.html">Agendamento</a>
-            </div>
-
-            <div>
-                <h3>FALE COM A GENTE</h3>
-                <p>Rua das Flores, 245 · Centro</p>
-                <p>oi@pbbeauty.com.br</p>
-            </div>
-
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="tag-maiuscula">Seu momento. Sua beleza.</span>
+        <h1>Beleza que <em>combina</em> com você.</h1>
+        <p class="hero-descricao">Encontre os melhores cuidados em um só lugar. Escolha seu serviço, sua especialista e viva uma experiência feita para você.</p>
+        <div class="acoes-rodape-secao">
+          <a href="agendamento.html" class="btn btn-primario">Agendar horário</a>
+          <a href="servicos.html" class="btn btn-secundario">Ver todos os serviços</a>
         </div>
 
-        <p class="copyright">
-            © 2026 PB Beauty. Todos os direitos reservados.
-        </p>
-    </footer>
+        <div class="avaliacao-barra">
+          <span class="estrelas" aria-hidden="true">☆☆☆☆☆</span>
+          <span>Mais de 800 clientes cuidadas</span>
+        </div>
+      </div>
 
+      <div class="hero-direita">
+        <img src="img/salao.jpg" alt="Ambiente interno iluminado e acolhedor do estúdio PB Beaty">
+        <div class="card-proximo-horario">
+          <div>
+            <span>Próximo horário</span>
+            <strong>Hoje, 15:30</strong>
+          </div>
+          <div class="circulo-calendario" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="secao-titulo">
+        <span class="tag-maiuscula">Como funciona</span>
+        <h2>Seu tempo é <em>precioso.</em><br>Agendar é <em>simples.</em></h2>
+      </div>
+
+      <div class="lista-passos">
+        <article class="passo-item">
+          <span class="numero-grande">01</span>
+          <h3>Escolha</h3>
+          <p>Selecione seu cuidado preferido.</p>
+        </article>
+
+        <article class="passo-item">
+          <span class="numero-grande">02</span>
+          <h3>Agende</h3>
+          <p>Defina o melhor dia e horário.</p>
+        </article>
+
+        <article class="passo-item">
+          <span class="numero-grande">03</span>
+          <h3>Aproveite</h3>
+          <p>Chegue e deixe o resto com a gente.</p>
+        </article>
+      </div>
+
+      <div class="acoes-rodape-secao">
+        <a href="profissionais.html" class="btn btn-secundario">Conhecer nossas especialistas</a>
+        <a href="sobre.html" class="btn btn-secundario">Sobre o PB Beaty</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-grid">
+      <div>
+        <h2>PB Beaty</h2>
+        <p>Seu espaço de beleza, cuidado e reconexão. Feito por mulheres, para você.</p>
+      </div>
+      <div>
+        <h3>Navegue</h3>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="servicos.html">Serviços</a></li>
+          <li><a href="profissionais.html">Profissionais</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="agendamento.html">Agendamento</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Fale com a gente</h3>
+        <p>Rua das Flores, 245 Centro</p>
+        <p>gi@pbbeaty.com.br</p>
+        <p><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram PB Beaty</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
 </body>
 </html>

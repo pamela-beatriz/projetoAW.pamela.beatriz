@@ -1,194 +1,103 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Sobre | PB Beauty</title>
-
-    <link rel="stylesheet" href="css/style.css">
-    <script src="js/script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PB Beaty — Sobre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
-    <header class="cabecalho">
-        <div class="container header-conteudo">
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <a href="index.html" class="logo">PB <span>BEATY</span></a>
+      <button type="button" id="btn-menu" class="btn-menu" aria-label="Abrir menu">☰</button>
+      <nav id="menu" class="menu">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="servicos.html">Serviços</a></li>
+          <li><a href="profissionais.html">Profissionais</a></li>
+          <li><a href="sobre.html" aria-current="page">Sobre</a></li>
+          <li><a href="agendamento.html">Agendamento</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-            <a href="index.html" class="logo">
-                PB <span>BEAUTY</span>
-            </a>
+  <main class="container">
+    <div class="navegacao-interna">
+      <a href="index.html">← Voltar para o Início</a>
+      <span>/</span>
+      <span>Sobre</span>
+    </div>
 
-            <button class="menu-mobile" id="menu-mobile"
-                aria-label="Abrir menu" aria-expanded="false">
-                ☰
-            </button>
+    <section class="secao">
+      <div class="secao-titulo">
+        <span class="tag-maiuscula">Nossa história</span>
+        <h1>Feito por <em>mulheres,</em> para você.</h1>
+      </div>
+      <p class="hero-descricao">O PB Beaty nasceu na Rua das Flores, no Centro, com a proposta de transformar a ida ao salão em uma pausa tranquila, pontual e sem pressa. Cada detalhe foi pensado para realçar a sua beleza natural.</p>
+    </section>
 
-            <nav class="navegacao">
-                <a href="index.html">Início</a>
-                <a href="servicos.html">Serviços</a>
-                <a href="profissionais.html">Profissionais</a>
-                <a href="sobre.html" aria-current="page">Sobre</a>
-                <a href="agendamento.html">Agendamento</a>
-            </nav>
+    <section class="secao">
+      <div class="secao-titulo">
+        <span class="tag-maiuscula">Tira-dúvidas</span>
+        <h2>Perguntas frequentes</h2>
+      </div>
 
-        </div>
-    </header>
-
-    <main>
-
-        <section class="pagina-titulo">
-            <div class="container">
-
-                <span class="subtitulo">CONHEÇA NOSSA ESSÊNCIA</span>
-
-                <h1>Sobre o <span>PB Beauty.</span></h1>
-
-                <p>
-                    Mais do que um espaço de beleza, um lugar
-                    pensado para cuidar de você.
-                </p>
-
-            </div>
-        </section>
-
-        <section class="sobre-conteudo">
-            <div class="container sobre-grid">
-
-                <div class="sobre-texto">
-
-                    <span class="subtitulo">NOSSA HISTÓRIA</span>
-
-                    <h2>Beleza, cuidado e autoestima.</h2>
-
-                    <p>
-                        O PB Beauty nasceu com a proposta de oferecer
-                        um espaço acolhedor, onde cada pessoa possa
-                        reservar um momento para cuidar de si.
-                    </p>
-
-                    <p>
-                        Acreditamos que a beleza está nos detalhes
-                        e que o autocuidado é uma forma de valorizar
-                        quem somos.
-                    </p>
-
-                    <p>
-                        Por isso, buscamos oferecer atendimentos
-                        com dedicação, carinho e atenção às
-                        necessidades de cada cliente.
-                    </p>
-
-                    <a href="servicos.html" class="link-servicos">
-                        Conheça nossos serviços →
-                    </a>
-
-                </div>
-
-                <div class="sobre-imagem">
-                    <img
-                        src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=85"
-                        alt="Produtos e ambiente de beleza"
-                    >
-                </div>
-
-            </div>
-        </section>
-
-        <section class="valores">
-            <div class="container">
-
-                <span class="subtitulo">O QUE NOS MOVE</span>
-
-                <h2>Nossos valores.</h2>
-
-                <div class="valores-grid">
-
-                    <article class="valor">
-                        <span>01</span>
-                        <h3>Carinho</h3>
-                        <p>
-                            Receber cada cliente com atenção,
-                            respeito e acolhimento.
-                        </p>
-                    </article>
-
-                    <article class="valor">
-                        <span>02</span>
-                        <h3>Qualidade</h3>
-                        <p>
-                            Trabalhar com dedicação e cuidado
-                            em cada atendimento.
-                        </p>
-                    </article>
-
-                    <article class="valor">
-                        <span>03</span>
-                        <h3>Autoestima</h3>
-                        <p>
-                            Valorizar a beleza e a individualidade
-                            de cada pessoa.
-                        </p>
-                    </article>
-
-                </div>
-
-            </div>
-        </section>
-
-        <section class="convite-agendamento">
-            <div class="container">
-
-                <h2>Será um prazer receber você!</h2>
-
-                <p>
-                    Venha conhecer o PB Beauty e reserve
-                    seu momento de autocuidado.
-                </p>
-
-                <a href="agendamento.html" class="botao">
-                    Agendar horário
-                </a>
-
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="rodape">
-        <div class="container rodape-conteudo">
-
-            <div>
-                <a href="index.html" class="logo logo-rodape">
-                    PB <span>BEAUTY</span>
-                </a>
-
-                <p>Seu espaço de beleza, cuidado e reconexão.</p>
-                <p>Feito por mulheres, para você.</p>
-            </div>
-
-            <div>
-                <h3>NAVEGUE</h3>
-                <a href="index.html">Início</a>
-                <a href="servicos.html">Serviços</a>
-                <a href="profissionais.html">Profissionais</a>
-                <a href="sobre.html">Sobre</a>
-                <a href="agendamento.html">Agendamento</a>
-            </div>
-
-            <div>
-                <h3>FALE COM A GENTE</h3>
-                <p>Rua das Flores, 245 · Centro</p>
-                <p>oi@pbbeauty.com.br</p>
-            </div>
-
+      <dl>
+        <div class="faq-bloco">
+          <dt>Preciso pagar algum sinal para reservar horário?</dt>
+          <dd>Não. O pagamento é realizado presencialmente no estúdio ao final do seu atendimento.</dd>
         </div>
 
-        <p class="copyright">
-            © 2026 PB Beauty. Todos os direitos reservados.
-        </p>
-    </footer>
+        <div class="faq-bloco">
+          <dt>Com quanto tempo de antecedência posso remarcar?</dt>
+          <dd>Pedimos que nos avise pelo WhatsApp ou e-mail com pelo menos 4 horas de antecedência.</dd>
+        </div>
 
+        <div class="faq-bloco">
+          <dt>Quais são os dias e horários de funcionamento?</dt>
+          <dd>Atendemos de terça a sábado, das 09h00 às 19h00.</dd>
+        </div>
+      </dl>
+
+      <div class="acoes-rodape-secao">
+        <a href="agendamento.html" class="btn btn-primario">Agendar horário</a>
+        <a href="servicos.html" class="btn btn-secundario">Conhecer serviços</a>
+        <a href="index.html" class="btn btn-secundario">Voltar ao Início</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-grid">
+      <div>
+        <h2>PB Beaty</h2>
+        <p>Seu espaço de beleza, cuidado e reconexão. Feito por mulheres, para você.</p>
+      </div>
+      <div>
+        <h3>Navegue</h3>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="servicos.html">Serviços</a></li>
+          <li><a href="profissionais.html">Profissionais</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="agendamento.html">Agendamento</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Fale com a gente</h3>
+        <p>Rua das Flores, 245 Centro</p>
+        <p>gi@pbbeaty.com.br</p>
+        <p><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram PB Beaty</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
 </body>
 </html>

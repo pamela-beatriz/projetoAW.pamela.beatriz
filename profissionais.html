@@ -1,186 +1,107 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Profissionais | PB Beauty</title>
-
-    <link rel="stylesheet" href="css/style.css">
-    <script src="js/script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PB Beaty — Profissionais</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
-    <header class="cabecalho">
-        <div class="container header-conteudo">
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <a href="index.html" class="logo">PB <span>BEATY</span></a>
+      <button type="button" id="btn-menu" class="btn-menu" aria-label="Abrir menu">☰</button>
+      <nav id="menu" class="menu">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="servicos.html">Serviços</a></li>
+          <li><a href="profissionais.html" aria-current="page">Profissionais</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="agendamento.html">Agendamento</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-            <a href="index.html" class="logo">
-                PB <span>BEAUTY</span>
-            </a>
+  <main class="container">
+    <div class="navegacao-interna">
+      <a href="index.html">← Voltar para o Início</a>
+      <span>/</span>
+      <span>Profissionais</span>
+    </div>
 
-            <button class="menu-mobile" id="menu-mobile"
-                aria-label="Abrir menu" aria-expanded="false">
-                ☰
-            </button>
+    <section class="secao">
+      <div class="secao-titulo">
+        <span class="tag-maiuscula">Nossa equipe</span>
+        <h1>Especialistas prontas para <em>cuidar</em> de você.</h1>
+        <p class="hero-descricao">Mais de 800 clientes cuidadas com atendimento individual e acolhedor.</p>
+      </div>
 
-            <nav class="navegacao">
-                <a href="index.html">Início</a>
-                <a href="servicos.html">Serviços</a>
-                <a href="profissionais.html" aria-current="page">Profissionais</a>
-                <a href="sobre.html">Sobre</a>
-                <a href="agendamento.html">Agendamento</a>
-            </nav>
-
+      <article class="banner-equipe">
+        <img src="img/profissionais.jpg" alt="Equipe completa de especialistas do estúdio PB Beaty sorrindo no salão">
+        <div class="banner-equipe-legenda">
+          <h2>Time PB Beaty</h2>
+          <p>Profissionais certificadas e apaixonadas por realçar a beleza natural de cada cliente.</p>
         </div>
-    </header>
+      </article>
 
-    <main>
+      <div class="grid-3">
+        <article class="card-servico">
+          <span class="numero-servico">01</span>
+          <h3>Mariana Souza</h3>
+          <p>Especialista em Cabelos e Coloração</p>
+        </article>
 
-        <section class="pagina-titulo">
-            <div class="container">
+        <article class="card-servico">
+          <span class="numero-servico">02</span>
+          <h3>Camila Lima</h3>
+          <p>Maquiagem Social e Noivas</p>
+        </article>
 
-                <span class="subtitulo">NOSSA EQUIPE</span>
+        <article class="card-servico">
+          <span class="numero-servico">03</span>
+          <h3>Beatriz Alves</h3>
+          <p>Manicure, Pedicure e Sobrancelhas</p>
+        </article>
+      </div>
 
-                <h1>Quem cuida de <span>você.</span></h1>
+      <div class="acoes-rodape-secao">
+        <a href="agendamento.html" class="btn btn-primario">Agendar com nossa equipe</a>
+        <a href="servicos.html" class="btn btn-secundario">Ver tabela de serviços</a>
+        <a href="index.html" class="btn btn-secundario">Voltar ao Início</a>
+      </div>
+    </section>
+  </main>
 
-                <p>
-                    Conheça as profissionais que fazem parte
-                    do PB Beauty e tornam cada atendimento especial.
-                </p>
+  <footer class="rodape">
+    <div class="container rodape-grid">
+      <div>
+        <h2>PB Beaty</h2>
+        <p>Seu espaço de beleza, cuidado e reconexão. Feito por mulheres, para você.</p>
+      </div>
+      <div>
+        <h3>Navegue</h3>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="servicos.html">Serviços</a></li>
+          <li><a href="profissionais.html">Profissionais</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="agendamento.html">Agendamento</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Fale com a gente</h3>
+        <p>Rua das Flores, 245 Centro</p>
+        <p>gi@pbbeaty.com.br</p>
+        <p><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram PB Beaty</a></p>
+      </div>
+    </div>
+  </footer>
 
-            </div>
-        </section>
-
-        <section class="secao-profissionais">
-            <div class="container">
-
-                <span class="subtitulo">CONHEÇA NOSSA EQUIPE</span>
-
-                <h2>Beleza feita com dedicação.</h2>
-
-                <div class="profissionais-grid">
-
-                    <article class="card-profissional">
-
-                        <div class="foto-profissional">
-                            <span>AM</span>
-                        </div>
-
-                        <span class="numero">01</span>
-
-                        <h3>Ana Martins</h3>
-
-                        <p class="especialidade">
-                            Especialista em unhas
-                        </p>
-
-                        <p>
-                            Cuida das mãos e dos pés com
-                            atenção e delicadeza.
-                        </p>
-
-                    </article>
-
-                    <article class="card-profissional">
-
-                        <div class="foto-profissional">
-                            <span>MC</span>
-                        </div>
-
-                        <span class="numero">02</span>
-
-                        <h3>Mariana Costa</h3>
-
-                        <p class="especialidade">
-                            Maquiadora
-                        </p>
-
-                        <p>
-                            Realiza produções para valorizar
-                            a beleza em cada ocasião.
-                        </p>
-
-                    </article>
-
-                    <article class="card-profissional">
-
-                        <div class="foto-profissional">
-                            <span>BL</span>
-                        </div>
-
-                        <span class="numero">03</span>
-
-                        <h3>Beatriz Lima</h3>
-
-                        <p class="especialidade">
-                            Cabelo e sobrancelhas
-                        </p>
-
-                        <p>
-                            Trabalha com cuidados que valorizam
-                            a beleza e a autoestima.
-                        </p>
-
-                    </article>
-
-                </div>
-
-            </div>
-        </section>
-
-        <section class="convite-agendamento">
-            <div class="container">
-
-                <h2>Escolha seu momento de cuidado.</h2>
-
-                <p>
-                    Nossa equipe está pronta para receber você.
-                </p>
-
-                <a href="agendamento.html" class="botao">
-                    Agendar horário
-                </a>
-
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="rodape">
-        <div class="container rodape-conteudo">
-
-            <div>
-                <a href="index.html" class="logo logo-rodape">
-                    PB <span>BEAUTY</span>
-                </a>
-
-                <p>Seu espaço de beleza, cuidado e reconexão.</p>
-                <p>Feito por mulheres, para você.</p>
-            </div>
-
-            <div>
-                <h3>NAVEGUE</h3>
-                <a href="index.html">Início</a>
-                <a href="servicos.html">Serviços</a>
-                <a href="profissionais.html">Profissionais</a>
-                <a href="sobre.html">Sobre</a>
-                <a href="agendamento.html">Agendamento</a>
-            </div>
-
-            <div>
-                <h3>FALE COM A GENTE</h3>
-                <p>Rua das Flores, 245 · Centro</p>
-                <p>oi@pbbeauty.com.br</p>
-            </div>
-
-        </div>
-
-        <p class="copyright">
-            © 2026 PB Beauty. Todos os direitos reservados.
-        </p>
-    </footer>
-
+  <script src="js/script.js"></script>
 </body>
 </html>

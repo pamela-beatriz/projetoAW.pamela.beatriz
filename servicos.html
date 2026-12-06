@@ -1,181 +1,148 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Serviços | PB Beauty</title>
-
-    <link rel="stylesheet" href="css/style.css">
-    <script src="js/script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PB Beaty — Serviços</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
-    <header class="cabecalho">
-        <div class="container header-conteudo">
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <a href="index.html" class="logo">PB <span>BEATY</span></a>
+      <button type="button" id="btn-menu" class="btn-menu" aria-label="Abrir menu">☰</button>
+      <nav id="menu" class="menu">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="servicos.html" aria-current="page">Serviços</a></li>
+          <li><a href="profissionais.html">Profissionais</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="agendamento.html">Agendamento</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-            <a href="index.html" class="logo">
-                PB <span>BEAUTY</span>
-            </a>
+  <main class="container">
+    <div class="navegacao-interna">
+      <a href="index.html">← Voltar para o Início</a>
+      <span>/</span>
+      <span>Serviços</span>
+    </div>
 
-            <button class="menu-mobile" id="menu-mobile"
-                aria-label="Abrir menu" aria-expanded="false">
-                ☰
-            </button>
+    <section class="secao">
+      <div class="secao-titulo">
+        <span class="tag-maiuscula">Nossos cuidados</span>
+        <h1>Tudo para realçar o que já é seu.</h1>
+      </div>
 
-            <nav class="navegacao">
-                <a href="index.html">Início</a>
-                <a href="servicos.html" aria-current="page">Serviços</a>
-                <a href="profissionais.html">Profissionais</a>
-                <a href="sobre.html">Sobre</a>
-                <a href="agendamento.html">Agendamento</a>
-            </nav>
+      <div class="grid-servicos">
+        <article class="card-servico">
+          <span class="numero-servico">01</span>
+          <img src="img/manicure.jpg" alt="Mãos com esmaltação delicada e acabamento profissional" class="card-servico-img">
+          <h2>Manicure & Pedicure</h2>
+          <p>1h 20min · a partir de R$ 85</p>
+        </article>
 
-        </div>
-    </header>
+        <article class="card-servico">
+          <span class="numero-servico">02</span>
+          <img src="img/maquiagem.jpg" alt="Maquiagem social iluminada com acabamento natural" class="card-servico-img">
+          <h2>Maquiagem</h2>
+          <p>1h 30min · a partir de R$ 180</p>
+        </article>
 
-    <main>
+        <article class="card-servico">
+          <span class="numero-servico">03</span>
+          <img src="img/cabelo.jpg" alt="Cabelo hidratado e escovado com brilho natural" class="card-servico-img">
+          <h2>Cabelo</h2>
+          <p>A partir de 1h · a partir de R$ 120</p>
+        </article>
 
-        <section class="pagina-titulo">
-            <div class="container">
-                <span class="subtitulo">PB BEAUTY STUDIO</span>
+        <article class="card-servico">
+          <span class="numero-servico">04</span>
+          <img src="img/sobrancelhas.jpg" alt="Design de sobrancelhas alinhado e natural" class="card-servico-img">
+          <h2>Design de Sobrancelha</h2>
+          <p>45min · a partir de R$ 65</p>
+        </article>
+      </div>
+    </section>
 
-                <h1>Nossos <span>serviços.</span></h1>
+    <section class="secao">
+      <div class="secao-titulo">
+        <span class="tag-maiuscula">Tabela completa</span>
+        <h2>Duração e valores por atendimento</h2>
+      </div>
 
-                <p>
-                    Cuidados especiais para valorizar sua beleza
-                    e proporcionar momentos de autocuidado.
-                </p>
-            </div>
-        </section>
+      <table>
+        <caption>Comparativo de serviços, tempo médio e valores iniciais</caption>
+        <thead>
+          <tr>
+            <th scope="col">Serviço</th>
+            <th scope="col">Duração média</th>
+            <th scope="col">Valor inicial</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Manicure & Pedicure</th>
+            <td>1h 20min</td>
+            <td>R$ 85,00</td>
+          </tr>
+          <tr>
+            <th scope="row">Maquiagem</th>
+            <td>1h 30min</td>
+            <td>R$ 180,00</td>
+          </tr>
+          <tr>
+            <th scope="row">Cabelo</th>
+            <td>A partir de 1h</td>
+            <td>R$ 120,00</td>
+          </tr>
+          <tr>
+            <th scope="row">Design de Sobrancelha</th>
+            <td>45min</td>
+            <td>R$ 65,00</td>
+          </tr>
+        </tbody>
+      </table>
 
-        <section class="secao-servicos">
-            <div class="container">
+      <div class="acoes-rodape-secao">
+        <a href="agendamento.html" class="btn btn-primario">Agendar um serviço</a>
+        <a href="profissionais.html" class="btn btn-secundario">Ver profissionais</a>
+        <a href="index.html" class="btn btn-secundario">Voltar ao Início</a>
+      </div>
+    </section>
+  </main>
 
-                <span class="subtitulo">ESCOLHA SEU CUIDADO</span>
+  <footer class="rodape">
+    <div class="container rodape-grid">
+      <div>
+        <h2>PB Beaty</h2>
+        <p>Seu espaço de beleza, cuidado e reconexão. Feito por mulheres, para você.</p>
+      </div>
+      <div>
+        <h3>Navegue</h3>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="servicos.html">Serviços</a></li>
+          <li><a href="profissionais.html">Profissionais</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="agendamento.html">Agendamento</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Fale com a gente</h3>
+        <p>Rua das Flores, 245 Centro</p>
+        <p>gi@pbbeaty.com.br</p>
+        <p><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram PB Beaty</a></p>
+      </div>
+    </div>
+  </footer>
 
-                <h2>Encontre o serviço ideal para você.</h2>
-
-                <div class="lista-servicos">
-
-                    <article class="servico">
-                        <span class="numero">01</span>
-                        <div class="icone">✧</div>
-
-                        <h3>Manicure & Pedicure</h3>
-
-                        <p>
-                            Cuidados com as unhas das mãos e dos pés,
-                            com atenção aos detalhes.
-                        </p>
-
-                        <p class="preco-servico">
-                            1h 20min · A partir de R$ 85
-                        </p>
-                    </article>
-
-                    <article class="servico">
-                        <span class="numero">02</span>
-                        <div class="icone">✧</div>
-
-                        <h3>Maquiagem</h3>
-
-                        <p>
-                            Produções para ocasiões especiais,
-                            valorizando sua beleza natural.
-                        </p>
-
-                        <p class="preco-servico">
-                            1h 30min · A partir de R$ 180
-                        </p>
-                    </article>
-
-                    <article class="servico">
-                        <span class="numero">03</span>
-                        <div class="icone">✧</div>
-
-                        <h3>Cabelo</h3>
-
-                        <p>
-                            Cuidados e produção para deixar
-                            seus cabelos ainda mais bonitos.
-                        </p>
-
-                        <p class="preco-servico">
-                            A partir de 1h · A partir de R$ 120
-                        </p>
-                    </article>
-
-                    <article class="servico">
-                        <span class="numero">04</span>
-                        <div class="icone">✧</div>
-
-                        <h3>Design de Sobrancelhas</h3>
-
-                        <p>
-                            Modelagem das sobrancelhas para
-                            valorizar a harmonia do seu rosto.
-                        </p>
-
-                        <p class="preco-servico">
-                            45min · A partir de R$ 65
-                        </p>
-                    </article>
-
-                </div>
-
-                <div class="convite-agendamento">
-                    <h2>Encontrou seu cuidado preferido?</h2>
-
-                    <p>
-                        Escolha seu serviço e solicite seu horário.
-                    </p>
-
-                    <a href="agendamento.html" class="botao">
-                        Agendar meu horário
-                    </a>
-                </div>
-
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="rodape">
-        <div class="container rodape-conteudo">
-
-            <div>
-                <a href="index.html" class="logo logo-rodape">
-                    PB <span>BEAUTY</span>
-                </a>
-
-                <p>Seu espaço de beleza, cuidado e reconexão.</p>
-                <p>Feito por mulheres, para você.</p>
-            </div>
-
-            <div>
-                <h3>NAVEGUE</h3>
-                <a href="index.html">Início</a>
-                <a href="servicos.html">Serviços</a>
-                <a href="profissionais.html">Profissionais</a>
-                <a href="sobre.html">Sobre</a>
-                <a href="agendamento.html">Agendamento</a>
-            </div>
-
-            <div>
-                <h3>FALE COM A GENTE</h3>
-                <p>Rua das Flores, 245 · Centro</p>
-                <p>oi@pbbeauty.com.br</p>
-            </div>
-
-        </div>
-
-        <p class="copyright">
-            © 2026 PB Beauty. Todos os direitos reservados.
-        </p>
-    </footer>
-
+  <script src="js/script.js"></script>
 </body>
 </html>

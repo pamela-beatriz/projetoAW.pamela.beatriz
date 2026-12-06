@@ -1,248 +1,113 @@
+// Espera o HTML carregar antes de rodar o script
+document.addEventListener('DOMContentLoaded', function () {
 
-// =====================================
-// PB BEAUTY - JAVASCRIPT
-// =====================================
+  // 1. Abrir e fechar menu mobile por classe e fechar ao clicar fora
+  const btnMenu = document.getElementById('btn-menu');
+  const menu = document.getElementById('menu');
 
-// MENU MOBILE
-
-const botaoMenu = document.querySelector("#menu-mobile");
-const navegacao = document.querySelector(".navegacao");
-
-if (botaoMenu && navegacao) {
-
-    botaoMenu.addEventListener("click", function () {
-
-        navegacao.classList.toggle("ativo");
-
-        const aberto = navegacao.classList.contains("ativo");
-
-        botaoMenu.setAttribute("aria-expanded", aberto);
-        botaoMenu.textContent = aberto ? "✕" : "☰";
-
+  if (btnMenu && menu) {
+    btnMenu.addEventListener('click', function (e) {
+      e.stopPropagation();
+      menu.classList.toggle('aberto');
     });
 
-    // Fecha o menu ao clicar em um link
-
-    const linksMenu = navegacao.querySelectorAll("a");
-
-    linksMenu.forEach(function (link) {
-
-        link.addEventListener("click", function () {
-
-            navegacao.classList.remove("ativo");
-            botaoMenu.setAttribute("aria-expanded", "false");
-            botaoMenu.textContent = "☰";
-
-        });
-
+    document.addEventListener('click', function (e) {
+      if (!menu.contains(e.target) && !btnMenu.contains(e.target)) {
+        menu.classList.remove('aberto');
+      }
     });
+  }
 
-    // Fecha o menu ao clicar fora dele
+  // 2. Confirmar antes de limpar o formulário
+  const form = document.getElementById('form-agendamento');
+  const btnLimpar = document.getElementById('btn-limpar');
 
-    document.addEventListener("click", function (evento) {
-
-        const clicouNoMenu = navegacao.contains(evento.target);
-        const clicouNoBotao = botaoMenu.contains(evento.target);
-
-        if (!clicouNoMenu && !clicouNoBotao) {
-
-            navegacao.classList.remove("ativo");
-            botaoMenu.setAttribute("aria-expanded", "false");
-            botaoMenu.textContent = "☰";
-
-        }
-
-    });
-
-}
-
-
-// =====================================
-// FORMULÁRIO DE AGENDAMENTO
-// =====================================
-
-const formulario = document.querySelector("#form-agendamento");
-
-if (formulario) {
-
-    const campoNome = document.querySelector("#nome");
-    const campoEmail = document.querySelector("#email");
-    const campoTelefone = document.querySelector("#telefone");
-    const campoServico = document.querySelector("#servico");
-    const campoData = document.querySelector("#data");
-
-    const mensagemSucesso = document.querySelector("#mensagem-sucesso");
-
-    // Impede a escolha de uma data passada
-
-    const hoje = new Date();
-    const ano = hoje.getFullYear();
-    const mes = String(hoje.getMonth() + 1).padStart(2, "0");
-    const dia = String(hoje.getDate()).padStart(2, "0");
-
-    campoData.min = `${ano}-${mes}-${dia}`;
-
-
-    // Mostra mensagens de erro
-
-    function mostrarErro(campo, mensagem) {
-
-        const elementoErro = document.querySelector(
-            "#erro-" + campo.id
-        );
-
-        campo.classList.add("campo-invalido");
-
-        if (elementoErro) {
-            elementoErro.textContent = mensagem;
-        }
-
-    }
-
-
-    // Limpa mensagens de erro
-
-    function limparErros() {
-
-        const campos = formulario.querySelectorAll("input, select");
-
-        campos.forEach(function (campo) {
-
-            campo.classList.remove("campo-invalido");
-
-            const elementoErro = document.querySelector(
-                "#erro-" + campo.id
-            );
-
-            if (elementoErro) {
-                elementoErro.textContent = "";
-            }
-
-        });
-
-    }
-
-
-    // Verifica os dados antes de enviar
-
-    formulario.addEventListener("submit", function (evento) {
-
-        evento.preventDefault();
-
+  if (form && btnLimpar) {
+    btnLimpar.addEventListener('click', function (e) {
+      const querLimpar = confirm('Deseja realmente apagar os dados preenchidos?');
+      if (!querLimpar) {
+        e.preventDefault();
+      } else {
         limparErros();
-
-        mensagemSucesso.classList.remove("mostrar");
-
-        let formularioValido = true;
-
-        const nome = campoNome.value.trim();
-        const email = campoEmail.value.trim();
-        const telefone = campoTelefone.value.trim();
-        const servico = campoServico.value;
-
-        // Verifica o nome
-
-        if (nome.length < 3) {
-
-            mostrarErro(
-                campoNome,
-                "Digite seu nome completo."
-            );
-
-            formularioValido = false;
-
-        }
-
-        // Verifica o e-mail
-
-        if (!email.includes("@") || !email.includes(".")) {
-
-            mostrarErro(
-                campoEmail,
-                "Digite um e-mail válido."
-            );
-
-            formularioValido = false;
-
-        }
-
-        // Verifica o telefone
-
-        const telefoneNumeros = telefone.replace(/\D/g, "");
-
-        if (telefoneNumeros.length < 10) {
-
-            mostrarErro(
-                campoTelefone,
-                "Digite um telefone válido."
-            );
-
-            formularioValido = false;
-
-        }
-
-        // Verifica o serviço
-
-        if (servico === "") {
-
-            mostrarErro(
-                campoServico,
-                "Selecione um serviço."
-            );
-
-            formularioValido = false;
-
-        }
-
-        // Verifica os campos obrigatórios do navegador
-
-        if (!formulario.checkValidity()) {
-
-            formulario.reportValidity();
-            formularioValido = false;
-
-        }
-
-        // Se tudo estiver correto
-
-        if (formularioValido) {
-
-            mensagemSucesso.textContent =
-                "Solicitação registrada com sucesso! " +
-                "Este é um projeto demonstrativo: nenhum agendamento real foi enviado.";
-
-            mensagemSucesso.classList.add("mostrar");
-
-            mensagemSucesso.scrollIntoView({
-                behavior: "smooth",
-                block: "center"
-            });
-
-        }
-
+      }
     });
+  }
 
+  // 3 e 4. Validação no submit + animação CSS com classList
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      limparErros();
 
-    // Confirma antes de limpar o formulário
+      let valido = true;
 
-    formulario.addEventListener("reset", function (evento) {
+      const nome = document.getElementById('nome');
+      const email = document.getElementById('email');
+      const senha = document.getElementById('senha');
+      const confirmaSenha = document.getElementById('confirma-senha');
+      const servico = document.getElementById('servico');
 
-        const desejaLimpar = confirm(
-            "Tem certeza de que deseja limpar todos os campos?"
-        );
+      // Valida nome (mínimo 3 letras)
+      if (nome.value.trim().length < 3) {
+        mostrarErro(nome, 'erro-nome', 'Digite seu nome completo (mínimo 3 letras).');
+        valido = false;
+      }
 
-        if (!desejaLimpar) {
+      // Valida e-mail (tem que ter @ e ponto)
+      const emailTexto = email.value.trim();
+      if (!emailTexto.includes('@') || !emailTexto.includes('.')) {
+        mostrarErro(email, 'erro-email', 'Digite um e-mail válido com @.');
+        valido = false;
+      }
 
-            evento.preventDefault();
+      // Valida senha (mínimo 6 caracteres)
+      if (senha.value.trim().length < 6) {
+        mostrarErro(senha, 'erro-senha', 'A senha precisa ter pelo menos 6 caracteres.');
+        valido = false;
+      }
 
-        } else {
+      // Valida se as senhas são iguais
+      if (senha.value.trim() !== confirmaSenha.value.trim() || confirmaSenha.value.trim() === '') {
+        mostrarErro(confirmaSenha, 'erro-confirma', 'As senhas não estão iguais.');
+        valido = false;
+      }
 
-            mensagemSucesso.classList.remove("mostrar");
+      // Valida se escolheu um serviço
+      if (servico.value === '') {
+        mostrarErro(servico, 'erro-servico', 'Escolha um serviço para agendar.');
+        valido = false;
+      }
 
-            setTimeout(limparErros, 0);
-
-        }
-
+      // Se deu tudo certo, mostra mensagem com animação CSS
+      if (valido) {
+        const avisoSucesso = document.getElementById('aviso-sucesso');
+        avisoSucesso.hidden = false;
+        avisoSucesso.classList.add('animar');
+        form.reset();
+      }
     });
+  }
 
-}
+  function mostrarErro(campo, idErro, texto) {
+    campo.classList.add('invalido');
+    document.getElementById(idErro).textContent = texto;
+  }
+
+  function limparErros() {
+    const campos = document.querySelectorAll('.invalido');
+    for (let i = 0; i < campos.length; i++) {
+      campos[i].classList.remove('invalido');
+    }
+
+    const mensagens = document.querySelectorAll('.texto-erro');
+    for (let i = 0; i < mensagens.length; i++) {
+      mensagens[i].textContent = '';
+    }
+
+    const avisoSucesso = document.getElementById('aviso-sucesso');
+    if (avisoSucesso) {
+      avisoSucesso.hidden = true;
+      avisoSucesso.classList.remove('animar');
+    }
+  }
+});

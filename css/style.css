@@ -1,936 +1,697 @@
-
-/* PB BEAUTY */
-
+/* Design System exato do Figma — PB Beaty */
 :root {
-    --azul-escuro: #0d3156;
-    --azul: #286b9b;
-    --azul-medio: #8eb9d7;
-    --azul-claro: #dceaf4;
-    --fundo: #f5f9fc;
-    --branco: #ffffff;
-    --texto: #71869a;
-    --fonte-titulo: Georgia, "Times New Roman", serif;
+  --cor-marinho: #062857;
+  --cor-marinho-escuro: #041d42;
+  --cor-azul-texto: #4a6b94;
+  --cor-azul-circulo: #e8f1fa;
+  --cor-fundo: #ffffff;
+  --cor-fundo-suave: #f6f9fc;
+  --cor-texto: #1e334d;
+  --cor-texto-suave: #5a718c;
+  --cor-linha: #dce5f0;
+  --cor-erro: #b91c1c;
+  --cor-sucesso: #15803d;
+
+  --fonte-titulo: 'Playfair Display', 'Georgia', serif;
+  --fonte-corpo: 'Inter', 'Segoe UI', sans-serif;
 }
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    color: var(--azul-escuro);
-    background: var(--branco);
-    line-height: 1.6;
+  font-family: var(--fonte-corpo);
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
-a {
-    text-decoration: none;
-    color: inherit;
+h1, h2, h3 {
+  font-family: var(--fonte-titulo);
+  color: var(--cor-marinho);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+/* Itálico elegante igual ao Figma ("precioso.", "simples.", "combina") */
+h1 em, h2 em {
+  font-style: italic;
+  font-weight: 600;
 }
 
 .container {
-    width: 88%;
-    max-width: 1150px;
-    margin: auto;
+  width: 90%;
+  max-width: 1080px;
+  margin: 0 auto;
 }
 
-/* CABEÇALHO */
-
-.cabecalho {
-    background: var(--azul-claro);
-    position: sticky;
-    top: 0;
-    z-index: 100;
+/* 1. TOPO / CABEÇALHO */
+.topo {
+  background-color: var(--cor-fundo);
+  border-bottom: 1px solid var(--cor-linha);
+  padding: 18px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
-.header-conteudo {
-    min-height: 85px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.topo-conteudo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .logo {
-    font-family: var(--fonte-titulo);
-    font-size: 30px;
-    font-weight: bold;
-    color: var(--azul-escuro);
+  font-family: var(--fonte-titulo);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--cor-marinho);
+  text-decoration: none;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
 }
 
 .logo span {
-    font-family: Arial, sans-serif;
-    font-size: 12px;
-    letter-spacing: 4px;
+  font-family: var(--fonte-corpo);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 3.5px;
+  color: var(--cor-azul-texto);
 }
 
-.navegacao {
-    display: flex;
-    align-items: center;
-    gap: 28px;
+.menu ul {
+  display: flex;
+  list-style: none;
+  gap: 28px;
 }
 
-.navegacao a {
-    font-size: 14px;
-    font-weight: bold;
-    transition: 0.3s;
+.menu a {
+  text-decoration: none;
+  color: var(--cor-marinho);
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding-bottom: 4px;
 }
 
-.navegacao a:hover,
-.navegacao a[aria-current="page"] {
-    color: var(--azul);
+.menu a[aria-current="page"] {
+  font-weight: 700;
+  border-bottom: 1.5px solid var(--cor-marinho);
 }
 
-.menu-mobile {
-    display: none;
-    background: none;
-    border: none;
-    font-size: 27px;
-    color: var(--azul-escuro);
-    cursor: pointer;
+.btn-menu {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--cor-marinho);
+  font-size: 1.5rem;
+  cursor: pointer;
 }
 
-/* APRESENTAÇÃO */
+/* 2. ETIQUETAS E SEÇÕES */
+.tag-maiuscula {
+  display: block;
+  font-family: var(--fonte-corpo);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: var(--cor-azul-texto);
+  margin-bottom: 14px;
+}
 
+.secao {
+  padding: 64px 0;
+  border-bottom: 1px solid var(--cor-linha);
+}
+
+.secao-titulo {
+  margin-bottom: 40px;
+}
+
+.secao-titulo h2 {
+  font-size: 2.5rem;
+}
+
+/* 3. HERO & CARD "PRÓXIMO HORÁRIO" (Print 9, 5 e 6) */
 .hero {
-    background-color: var(--fundo);
-    background-image:
-        linear-gradient(#dceaf4 1px, transparent 1px),
-        linear-gradient(90deg, #dceaf4 1px, transparent 1px);
-    background-size: 65px 65px;
-    padding: 100px 0 75px;
-}
-
-.subtitulo {
-    color: var(--azul);
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 4px;
+  padding: 48px 0 64px;
+  border-bottom: 1px solid var(--cor-linha);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
 }
 
 .hero h1 {
-    font-family: var(--fonte-titulo);
-    font-size: clamp(45px, 7vw, 80px);
-    line-height: 1.05;
-    max-width: 850px;
-    margin: 35px 0;
-}
-
-.hero h1 span {
-    color: var(--azul);
-    font-style: italic;
+  font-size: 3.4rem;
+  margin-bottom: 20px;
 }
 
 .hero-descricao {
-    color: var(--texto);
-    font-size: 19px;
-    max-width: 650px;
-    line-height: 1.9;
+  color: var(--cor-texto-suave);
+  font-size: 1rem;
+  margin-bottom: 28px;
+  max-width: 440px;
 }
 
-.link-servicos {
-    display: inline-block;
-    margin-top: 30px;
-    color: var(--azul);
-    font-weight: bold;
+.avaliacao-barra {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--cor-linha);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
 }
 
-.link-servicos:hover {
-    text-decoration: underline;
+.estrelas {
+  color: var(--cor-marinho);
+  letter-spacing: 2px;
+  font-size: 0.95rem;
 }
 
-.clientes {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    margin-top: 65px;
+.hero-direita {
+  position: relative;
 }
 
-.iniciais {
-    display: flex;
+.hero-direita img {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+  display: block;
 }
 
-.iniciais span {
-    background: var(--azul-claro);
-    border-radius: 50%;
-    width: 43px;
-    height: 43px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 12px;
-    font-weight: bold;
-    margin-right: -8px;
-    border: 2px solid var(--fundo);
+/* Card azul marinho exato do print 9 */
+.card-proximo-horario {
+  background-color: var(--cor-marinho);
+  color: var(--cor-fundo);
+  padding: 22px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  position: absolute;
+  bottom: 24px;
+  left: -24px;
+  right: 24px;
 }
 
-.clientes strong {
-    color: var(--azul);
-    letter-spacing: 3px;
+.card-proximo-horario span {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.8;
+  margin-bottom: 6px;
 }
 
-.clientes p {
-    color: var(--texto);
-    font-size: 14px;
+.card-proximo-horario strong {
+  font-family: var(--fonte-titulo);
+  font-size: 1.65rem;
+  font-weight: 700;
 }
 
-/* IMAGEM */
-
-.imagem-destaque {
-    height: 480px;
-    position: relative;
-    overflow: hidden;
+.circulo-calendario {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
-.imagem-destaque img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 35%;
+/* Botões retos/limpos */
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  font-family: var(--fonte-corpo);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid var(--cor-marinho);
+  transition: all 0.2s ease;
 }
 
-.proximo-horario {
-    position: absolute;
-    bottom: 30px;
-    left: 8%;
-    background: var(--azul-escuro);
-    color: var(--branco);
-    padding: 25px 35px;
+.btn-primario {
+  background-color: var(--cor-marinho);
+  color: var(--cor-fundo);
 }
 
-.proximo-horario span {
-    font-size: 11px;
-    letter-spacing: 3px;
-    color: var(--azul-medio);
+.btn-primario:hover {
+  background-color: var(--cor-marinho-escuro);
 }
 
-.proximo-horario h2 {
-    font-family: var(--fonte-titulo);
-    font-size: 30px;
+.btn-secundario {
+  background-color: transparent;
+  color: var(--cor-marinho);
 }
 
-/* SERVIÇOS */
-
-.secao-servicos {
-    padding: 100px 0;
+.btn-secundario:hover {
+  background-color: var(--cor-fundo-suave);
 }
 
-.secao-servicos h2 {
-    font-family: var(--fonte-titulo);
-    font-size: clamp(35px, 5vw, 55px);
-    max-width: 650px;
-    line-height: 1.1;
-    margin: 20px 0;
+/* 4. LISTA DE PASSOS "COMO FUNCIONA" (Prints 3 e 4) */
+.lista-passos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--cor-linha);
 }
 
-.lista-servicos {
-    margin-top: 50px;
-    border-top: 1px solid var(--azul-claro);
+.passo-item {
+  padding: 32px 24px 32px 0;
+  border-bottom: 1px solid var(--cor-linha);
 }
 
-.servico {
-    padding: 35px 25px;
-    border-bottom: 1px solid var(--azul-claro);
-    transition: 0.3s;
+.numero-grande {
+  display: block;
+  font-family: var(--fonte-titulo);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--cor-azul-texto);
+  opacity: 0.6;
+  margin-bottom: 16px;
 }
 
-.servico:hover {
-    background: var(--fundo);
+.passo-item h3 {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
 }
 
-.numero {
-    color: var(--azul-medio);
-    font-size: 13px;
+.passo-item p {
+  color: var(--cor-texto-suave);
+  font-size: 0.92rem;
 }
 
-.icone {
-    background: var(--azul-claro);
-    color: var(--azul);
-    width: 55px;
-    height: 55px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 25px;
-    margin: 20px 0;
+/* 5. CARDS DE SERVIÇOS (Prints 7 e 8) */
+.grid-servicos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--cor-linha);
+  border-left: 1px solid var(--cor-linha);
 }
 
-.servico h3 {
-    font-family: var(--fonte-titulo);
-    font-size: 28px;
-    margin-bottom: 10px;
+.card-servico {
+  padding: 36px 32px;
+  border-right: 1px solid var(--cor-linha);
+  border-bottom: 1px solid var(--cor-linha);
+  background-color: var(--cor-fundo);
+  transition: background-color 0.2s ease;
 }
 
-.servico p {
-    color: var(--texto);
+.card-servico:hover {
+  background-color: var(--cor-fundo-suave);
 }
 
-/* COMO FUNCIONA */
-
-.como-funciona {
-    background: var(--azul-escuro);
-    color: var(--branco);
-    padding: 100px 0;
+.numero-servico {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--cor-azul-texto);
+  margin-bottom: 20px;
 }
 
-.como-funciona .subtitulo {
-    color: var(--azul-medio);
+.circulo-icone {
+  width: 52px;
+  height: 52px;
+  background-color: var(--cor-azul-circulo);
+  color: var(--cor-marinho);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
 }
 
-.como-funciona h2 {
-    font-family: var(--fonte-titulo);
-    font-size: clamp(40px, 6vw, 65px);
-    line-height: 1.1;
-    max-width: 700px;
-    margin: 30px 0 65px;
+.card-servico h3 {
+  font-size: 1.65rem;
+  margin-bottom: 10px;
 }
 
-.como-funciona h2 span {
-    color: var(--azul-medio);
-    font-style: italic;
+.card-servico p {
+  color: var(--cor-texto-suave);
+  font-size: 0.92rem;
 }
 
-.passos {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 35px;
-}
-
-.passos article {
-    border-top: 1px solid #496986;
-    padding-top: 25px;
-}
-
-.passos article span {
-    color: var(--azul-medio);
-}
-
-.passos h3 {
-    font-family: var(--fonte-titulo);
-    font-size: 30px;
-    margin: 20px 0 10px;
-}
-
-.passos p {
-    color: #b4c7d8;
-}
-
-/* BOTÃO */
-
-.botao {
-    display: inline-block;
-    margin-top: 45px;
-    background: var(--azul-claro);
-    color: var(--azul-escuro);
-    padding: 15px 28px;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-.botao:hover {
-    background: var(--branco);
-    transform: translateY(-3px);
-}
-
-/* RODAPÉ */
-
-.rodape {
-    background: var(--azul-escuro);
-    color: var(--branco);
-    border-top: 1px solid #496986;
-    padding: 65px 0 20px;
-}
-
-.rodape-conteudo {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr;
-    gap: 40px;
-}
-
-.logo-rodape {
-    color: var(--branco);
-}
-
-.rodape h3 {
-    font-size: 12px;
-    letter-spacing: 3px;
-    margin-bottom: 20px;
-    color: var(--azul-medio);
-}
-
-.rodape p,
-.rodape-conteudo a:not(.logo) {
-    display: block;
-    color: #b4c7d8;
-    font-size: 14px;
-    margin-bottom: 10px;
-}
-
-.copyright {
-    text-align: center;
-    margin-top: 50px;
-    padding-top: 20px;
-    border-top: 1px solid #496986;
-}
-
-/* CELULAR */
-
-@media (max-width: 700px) {
-
-    .header-conteudo {
-        min-height: 70px;
-    }
-
-    .menu-mobile {
-        display: block;
-    }
-
-    .navegacao {
-        display: none;
-        position: absolute;
-        top: 70px;
-        left: 0;
-        width: 100%;
-        background: var(--fundo);
-        padding: 20px 6%;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-    }
-
-    .navegacao.ativo {
-        display: flex;
-    }
-
-    .navegacao a {
-        padding: 15px 0;
-        border-bottom: 1px solid var(--azul-claro);
-    }
-
-    .hero {
-        padding: 70px 0 50px;
-    }
-
-    .hero h1 {
-        font-size: 48px;
-    }
-
-    .hero-descricao {
-        font-size: 16px;
-    }
-
-    .imagem-destaque {
-        height: 350px;
-    }
-
-    .proximo-horario {
-        left: 5%;
-        bottom: 15px;
-        padding: 18px;
-    }
-
-    .passos {
-        grid-template-columns: 1fr;
-    }
-
-    .rodape-conteudo {
-        grid-template-columns: 1fr;
-    }
-
-    .secao-servicos,
-    .como-funciona {
-        padding: 70px 0;
-    }
-}
-
-
-
-/* PÁGINA DE SERVIÇOS */
-
-.pagina-titulo {
-    background: var(--fundo);
-    padding: 90px 0;
-    background-image:
-        linear-gradient(#dceaf4 1px, transparent 1px),
-        linear-gradient(90deg, #dceaf4 1px, transparent 1px);
-    background-size: 65px 65px;
-}
-
-.pagina-titulo h1 {
-    font-family: var(--fonte-titulo);
-    font-size: clamp(45px, 7vw, 75px);
-    margin: 20px 0;
-}
-
-.pagina-titulo h1 span {
-    color: var(--azul);
-    font-style: italic;
-}
-
-.pagina-titulo p {
-    color: var(--texto);
-    font-size: 18px;
-    max-width: 550px;
-}
-
-.preco-servico {
-    margin-top: 12px;
-    color: var(--azul) !important;
-    font-weight: bold;
-}
-
-.convite-agendamento {
-    background: var(--fundo);
-    text-align: center;
-    padding: 55px 25px;
-    margin-top: 65px;
-}
-
-.convite-agendamento h2 {
-    font-family: var(--fonte-titulo);
-    font-size: 32px;
-    margin-bottom: 12px;
-}
-
-.convite-agendamento p {
-    color: var(--texto);
-}
-
-@media (max-width: 700px) {
-
-    .pagina-titulo {
-        padding: 65px 0;
-    }
-
-    .convite-agendamento h2 {
-        font-size: 26px;
-    }
-}
-
-
-
-/* PÁGINA DE PROFISSIONAIS */
-
-.secao-profissionais {
-    padding: 90px 0;
-}
-
-.secao-profissionais h2 {
-    font-family: var(--fonte-titulo);
-    font-size: clamp(35px, 5vw, 50px);
-    margin: 20px 0 45px;
-}
-
-.profissionais-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+/* 6. GALERIA DE PROFISSIONAIS */
+.grid-profissionais {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
 }
 
 .card-profissional {
-    border: 1px solid var(--azul-claro);
-    padding: 25px;
-    transition: 0.3s;
+  border: 1px solid var(--cor-linha);
+  background-color: var(--cor-fundo);
 }
 
-.card-profissional:hover {
-    background: var(--fundo);
-    transform: translateY(-5px);
+.card-profissional img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  display: block;
 }
 
-.foto-profissional {
-    height: 230px;
-    background: var(--azul-claro);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 20px;
+.card-profissional-texto {
+  padding: 22px;
 }
 
-.foto-profissional span {
-    font-family: var(--fonte-titulo);
-    font-size: 65px;
-    color: var(--azul);
+.card-profissional-texto h2 {
+  font-size: 1.5rem;
+  margin-bottom: 4px;
 }
 
-.card-profissional h3 {
-    font-family: var(--fonte-titulo);
-    font-size: 27px;
-    margin: 12px 0 5px;
+.card-profissional-texto p {
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
 }
 
-.card-profissional p {
-    color: var(--texto);
-    font-size: 14px;
+/* 7. TABELA DE DADOS */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 24px;
+  border-top: 1px solid var(--cor-marinho);
 }
 
-.card-profissional .especialidade {
-    color: var(--azul);
-    font-weight: bold;
-    margin-bottom: 12px;
+caption {
+  font-family: var(--fonte-titulo);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--cor-marinho);
+  text-align: left;
+  margin-bottom: 14px;
 }
 
-@media (max-width: 700px) {
-
-    .profissionais-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .foto-profissional {
-        height: 260px;
-    }
-
-    .secao-profissionais {
-        padding: 65px 0;
-    }
+th, td {
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--cor-linha);
 }
 
-
-
-/* PÁGINA SOBRE */
-
-.sobre-conteudo {
-    padding: 100px 0;
+thead th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--cor-azul-texto);
+  background-color: var(--cor-fundo-suave);
 }
 
-.sobre-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 65px;
+/* 8. LISTA DE DEFINIÇÃO (FAQ) */
+dl {
+  border-top: 1px solid var(--cor-linha);
 }
 
-.sobre-texto h2 {
-    font-family: var(--fonte-titulo);
-    font-size: clamp(35px, 5vw, 50px);
-    line-height: 1.2;
-    margin: 20px 0;
+.faq-bloco {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--cor-linha);
 }
 
-.sobre-texto p {
-    color: var(--texto);
-    margin-bottom: 18px;
-    line-height: 1.9;
+dt {
+  font-family: var(--fonte-titulo);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--cor-marinho);
+  margin-bottom: 6px;
 }
 
-.sobre-imagem img {
-    width: 100%;
-    height: 430px;
-    object-fit: cover;
+dd {
+  color: var(--cor-texto-suave);
+  font-size: 0.95rem;
 }
 
-/* VALORES */
-
-.valores {
-    background: var(--fundo);
-    padding: 85px 0;
+/* 9. FORMULÁRIO */
+form {
+  max-width: 680px;
+  border-top: 1px solid var(--cor-marinho);
+  padding-top: 28px;
 }
 
-.valores h2 {
-    font-family: var(--fonte-titulo);
-    font-size: 45px;
-    margin: 15px 0 40px;
+fieldset {
+  border: none;
+  border-bottom: 1px solid var(--cor-linha);
+  padding-bottom: 24px;
+  margin-bottom: 28px;
 }
 
-.valores-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
+legend {
+  font-family: var(--fonte-titulo);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--cor-marinho);
+  margin-bottom: 18px;
 }
 
-.valor {
-    padding: 25px;
-    border-top: 1px solid var(--azul-medio);
+.grupo-campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
 }
 
-.valor span {
-    color: var(--azul);
-    font-size: 14px;
+label, .titulo-grupo {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cor-marinho);
+  margin-bottom: 6px;
 }
 
-.valor h3 {
-    font-family: var(--fonte-titulo);
-    font-size: 28px;
-    margin: 15px 0 10px;
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+select,
+textarea {
+  padding: 12px 14px;
+  border: 1px solid var(--cor-linha);
+  background-color: var(--cor-fundo-suave);
+  font-family: var(--fonte-corpo);
+  font-size: 0.95rem;
+  color: var(--cor-texto);
 }
 
-.valor p {
-    color: var(--texto);
-    font-size: 14px;
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--cor-marinho);
+  background-color: var(--cor-fundo);
 }
 
-/* RESPONSIVIDADE */
-
-@media (max-width: 700px) {
-
-    .sobre-grid {
-        grid-template-columns: 1fr;
-        gap: 35px;
-    }
-
-    .sobre-imagem img {
-        height: 320px;
-    }
-
-    .valores-grid {
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-
-    .sobre-conteudo,
-    .valores {
-        padding: 65px 0;
-    }
+input:not(:placeholder-shown):invalid,
+.invalido {
+  border-color: var(--cor-erro);
 }
 
-
-
-/* PÁGINA DE AGENDAMENTO */
-
-.secao-agendamento {
-    padding: 90px 0;
+.texto-erro {
+  color: var(--cor-erro);
+  font-size: 0.82rem;
+  margin-top: 4px;
 }
 
-.agendamento-grid {
-    display: grid;
-    grid-template-columns: 0.8fr 1.2fr;
-    gap: 60px;
-    align-items: start;
+.opcoes-radio {
+  display: flex;
+  gap: 24px;
+  margin-top: 4px;
 }
 
-.informacoes-agendamento h2 {
-    font-family: var(--fonte-titulo);
-    font-size: 42px;
-    line-height: 1.2;
-    margin: 20px 0;
+.opcoes-radio label {
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
 }
 
-.informacoes-agendamento > p {
-    color: var(--texto);
-    line-height: 1.8;
-    margin-bottom: 35px;
+.botoes-form {
+  display: flex;
+  gap: 14px;
 }
 
-.informacao {
-    display: flex;
-    gap: 18px;
-    align-items: flex-start;
-    border-top: 1px solid var(--azul-claro);
-    padding: 22px 0;
+@keyframes surgir {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.informacao > span {
-    color: var(--azul);
-    font-weight: bold;
+.msg-sucesso {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid var(--cor-sucesso);
+  background-color: #f0fdf4;
+  color: var(--cor-sucesso);
+  font-weight: 600;
 }
 
-.informacao h3 {
-    font-family: var(--fonte-titulo);
-    font-size: 21px;
-    margin-bottom: 5px;
+.msg-sucesso.animar {
+  animation: surgir 0.35s ease forwards;
 }
 
-.informacao p {
-    color: var(--texto);
-    font-size: 14px;
+/* 10. RODAPÉ AZUL MARINHO (Print 1 e 2) */
+.rodape {
+  background-color: var(--cor-marinho);
+  color: var(--cor-fundo);
+  padding: 64px 0 48px;
+  margin-top: 40px;
 }
 
-/* FORMULÁRIO */
-
-.formulario-container {
-    background: var(--fundo);
-    padding: 35px;
+.rodape-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 40px;
 }
 
-.formulario-container h2 {
-    font-family: var(--fonte-titulo);
-    font-size: 32px;
+.rodape h2 {
+  color: var(--cor-fundo);
+  font-size: 1.85rem;
+  margin-bottom: 14px;
 }
 
-.texto-formulario {
-    color: var(--texto);
-    font-size: 14px;
-    margin: 8px 0 25px;
+.rodape h3 {
+  font-family: var(--fonte-corpo);
+  color: var(--cor-fundo);
+  font-size: 0.7rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  opacity: 0.65;
+  margin-bottom: 16px;
 }
 
-.formulario-container fieldset {
-    border: 1px solid var(--azul-claro);
-    padding: 20px;
-    margin-bottom: 25px;
+.rodape p, .rodape li {
+  font-size: 0.92rem;
+  opacity: 0.9;
+  margin-bottom: 10px;
 }
 
-.formulario-container legend {
-    color: var(--azul);
-    font-weight: bold;
-    padding: 0 8px;
+.rodape ul {
+  list-style: none;
 }
 
-.campo {
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 18px;
+.rodape a {
+  color: var(--cor-fundo);
+  text-decoration: none;
 }
 
-.campo label {
-    font-size: 14px;
-    font-weight: bold;
-    margin-bottom: 7px;
+.rodape a:hover {
+  text-decoration: underline;
 }
 
-.campo input,
-.campo select,
-.campo textarea {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #c5d8e6;
-    background: var(--branco);
-    color: var(--azul-escuro);
-    font-family: Arial, sans-serif;
-    font-size: 14px;
-    border-radius: 3px;
-}
+/* RESPONSIVIDADE (Igual aos prints mobile do Figma) */
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
 
-.campo input:focus,
-.campo select:focus,
-.campo textarea:focus {
-    outline: 2px solid var(--azul-medio);
-    border-color: var(--azul);
-}
+  .hero h1 {
+    font-size: 2.6rem;
+  }
 
-.campo input:invalid:not(:placeholder-shown),
-.campo select:invalid {
-    border-color: #b42318;
-}
-
-.campo textarea {
-    resize: vertical;
-}
-
-.campos-duplos {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-}
-
-.checkbox-campo {
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 10px;
-}
-
-.checkbox-campo input {
-    width: auto;
-    margin-top: 4px;
-}
-
-.checkbox-campo label {
-    font-weight: normal;
-}
-
-.botoes-formulario {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    align-items: center;
-}
-
-.botoes-formulario .botao {
+  .card-proximo-horario {
+    position: static;
     margin-top: 0;
-    cursor: pointer;
-    font-family: Arial, sans-serif;
-}
+  }
 
-.botao-limpar {
-    background: transparent;
-    color: var(--azul);
-    border: 1px solid var(--azul);
-    padding: 15px 22px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: 0.3s;
-}
+  .lista-passos,
+  .grid-servicos,
+  .grid-profissionais,
+  .rodape-grid {
+    grid-template-columns: 1fr;
+  }
 
-.botao-limpar:hover {
-    background: var(--azul-claro);
-}
-
-.erro {
-    color: #b42318;
-    font-size: 12px;
-    margin-top: 5px;
-}
-
-.mensagem-sucesso {
-    display: none;
-    background: var(--azul-claro);
-    color: var(--azul-escuro);
-    padding: 15px;
-    margin-top: 20px;
-    border-left: 4px solid var(--azul);
-    font-size: 14px;
-}
-
-.mensagem-sucesso.mostrar {
+  .btn-menu {
     display: block;
-    animation: aparecer 0.4s ease;
+  }
+
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--cor-fundo-suave);
+    border-bottom: 1px solid var(--cor-linha);
+    padding: 0 5%;
+  }
+
+  .menu.aberto {
+    display: block;
+  }
+
+  .menu ul {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .menu li {
+    border-bottom: 1px solid var(--cor-linha);
+  }
+
+  .menu a {
+    display: block;
+    padding: 16px 0;
+    border-bottom: none;
+  }
+
+  .botoes-form {
+    flex-direction: column;
+  }
 }
 
-@keyframes aparecer {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+/* Fotos nos cards de serviços */
+.card-servico-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 24px;
 }
 
-/* RESPONSIVIDADE DO FORMULÁRIO */
-
-@media (max-width: 800px) {
-    .agendamento-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-    }
+/* Destaque da equipe em profissionais.html */
+.banner-equipe {
+  margin-bottom: 40px;
+  border: 1px solid var(--cor-linha);
+  background-color: var(--cor-fundo);
 }
 
-@media (max-width: 500px) {
-    .formulario-container {
-        padding: 20px;
-    }
-
-    .formulario-container fieldset {
-        padding: 14px;
-    }
-
-    .campos-duplos {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    .botoes-formulario {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .botoes-formulario button {
-        width: 100%;
-    }
-
-    .informacoes-agendamento h2 {
-        font-size: 34px;
-    }
+.banner-equipe img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  display: block;
 }
 
+.banner-equipe-legenda {
+  padding: 24px 28px;
+}
 
+/* Navegação interna (Breadcrumb e botões de voltar/avançar) */
+.navegacao-interna {
+  padding-top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+}
 
-/* CAMPOS COM ERRO DE VALIDAÇÃO */
+.navegacao-interna a {
+  color: var(--cor-marinho);
+  text-decoration: none;
+  font-weight: 600;
+}
 
-.campo-invalido {
-    border: 2px solid #b42318 !important;
-    background-color: #fffafa !important;
+.navegacao-interna a:hover {
+  text-decoration: underline;
+}
+
+.acoes-rodape-secao {
+  margin-top: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
 }
